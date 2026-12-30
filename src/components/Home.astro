@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import { getProjects, href, slugOf, ui, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const projects = await getProjects(lang);
+---
+<Base lang={lang} path="/">
+  <h1>{t.role}</h1>
+  <p>{t.intro}</p>
+  <section id="projects">
+    <h2>{t.projects}</h2>
+    {projects.map(({ id, data }) => (
+      <article>
+        <h3><a href={href(lang, `/projects/${slugOf(id)}/`)}>{data.title}</a></h3>
+        <p>{data.summary}</p>
+        <p class="stack">{data.stack.join(' · ')}</p>
+      </article>
+    ))}
+  </section>
+  <section>
+    <h2>{t.how}</h2>
+    <p>{t.howText}</p>
+  </section>
+</Base>

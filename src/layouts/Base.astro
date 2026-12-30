@@ -1,0 +1,41 @@
+---
+import '../styles.css';
+import { href, ui, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  /** Path without the language prefix, e.g. "/about/" */
+  path: string;
+  title?: string;
+  description?: string;
+}
+const { lang, path, title, description } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === 'en' ? 'it' : 'en';
+const name = 'Vincenzo Donatelli';
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title ? `${title} · ${name}` : `${name} · ${t.role}`}</title>
+    <meta name="description" content={description ?? t.intro} />
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.skip}</a>
+    <header>
+      <a href={href(lang, '/')}>{name}</a>
+      <nav>
+        <a href={href(lang, '/#projects')}>{t.projects}</a>
+        <a href={href(lang, '/about/')}>{t.about}</a>
+        <a href={href(other, path)} lang={other} hreflang={other}>{other === 'it' ? 'Italiano' : 'English'}</a>
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer id="contact">
+      {t.contact}: <a href="https://github.com/Doc-98">GitHub</a>
+    </footer>
+  </body>
+</html>

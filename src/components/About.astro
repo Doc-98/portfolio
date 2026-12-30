@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { ui, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+<Base lang={lang} path="/about/" title={t.about}>
+  <h1>{t.about}</h1>
+  {t.aboutText.map((text) => <p>{text}</p>)}
+</Base>

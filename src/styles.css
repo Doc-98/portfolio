@@ -1,0 +1,9 @@
+/* Bare readable defaults. The real design comes later. */
+:root { color-scheme: light dark; }
+body { max-width: 44rem; margin: 0 auto; padding: 1.5rem; font: 1.0625rem/1.6 system-ui, sans-serif; }
+header, nav, .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+header { justify-content: space-between; }
+main { padding-block: 2rem; }
+h1, h2, h3 { line-height: 1.2; }
+.stack { font-size: 0.9375rem; opacity: 0.8; }
+.skip:not(:focus) { position: absolute; left: -999rem; }

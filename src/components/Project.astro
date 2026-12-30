@@ -1,0 +1,23 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { slugOf, ui, type Lang } from '../i18n';
+
+interface Props { lang: Lang; project: CollectionEntry<'projects'> }
+const { lang, project } = Astro.props;
+const t = ui[lang];
+const { title, summary, stack, demo, code } = project.data;
+const { Content } = await render(project);
+---
+<Base lang={lang} path={`/projects/${slugOf(project.id)}/`} title={title} description={summary}>
+  <h1>{title}</h1>
+  <p>{summary}</p>
+  <p class="stack">{stack.join(' · ')}</p>
+  {(demo || code) && (
+    <p class="links">
+      {demo && <a href={demo}>{t.demo}</a>}
+      {code && <a href={code}>{t.code}</a>}
+    </p>
+  )}
+  <Content />
+</Base>
